@@ -19,7 +19,7 @@ Add the public key to [GitHub](https://github.com/) and [Bitbucket](https://bitb
 Check you can authenticate:
 ```
 ssh -T git@github.com
-ssh -T git@bitbucket.org
+ssh -T git@ssh.bitbucket.org
 ```
 
 Add the key to all `private.cloud` and website hosts:
