@@ -1,0 +1,39 @@
+---
+# https://github.com/astral-sh/uv
+# download a version specific installer and run that
+
+- name: "uv {{ uv_version }} : to be or not to be"
+  ansible.builtin.stat:
+    path: "{{ uv_home }}"
+  register: uv
+
+- name: "uv {{ uv_version }} : home directory"
+  become: yes
+  ansible.builtin.file:
+    path: "{{ uv_home }}"
+    state: directory
+
+- name: "uv {{ uv_version }} : download installation script"
+  when: uv.stat.exists == False
+  ansible.builtin.get_url:
+    url: "{{ uv_download_url }}"
+    dest: /tmp/uv-{{ uv_version }}-install.sh
+    mode: '755'
+
+- name: "uv {{ uv_version }} : run installation script"
+  when: uv.stat.exists == False
+  become: yes
+  ansible.builtin.shell: /tmp/uv-{{ uv_version }}-install.sh
+  environment:
+    UV_INSTALL_DIR: "{{ uv_home }}"
+    UV_NO_MODIFY_PATH: 1
+
+- name: "uv {{ uv_version }} : convenient links"
+  become: yes
+  ansible.builtin.file:
+    state: link
+    src: "{{ uv_home }}/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+  with_items:
+    - uv
+    - uvx

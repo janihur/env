@@ -1,2 +1,6 @@
 ---
 nvm_version: v0.40.3
+
+uv_version: 0.12.24
+uv_download_url: https://astral.sh/uv/{{ uv_version }}/install.sh
+uv_home: /opt/uv-{{ uv_version }}

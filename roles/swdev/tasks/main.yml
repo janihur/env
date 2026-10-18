@@ -11,5 +11,8 @@
 - name: include nvm
   include_tasks: nvm.yml
 
+- name: include uv
+  include_tasks: uv.yml
+
 - name: include vscode
   include_tasks: vscode.yml
