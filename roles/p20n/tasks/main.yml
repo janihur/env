@@ -1,11 +1,11 @@
 ---
 - name: $HOME/bin
-  file:
+  ansible.builtin.file:
     state: directory
     path: $HOME/bin
 
 - name: bash configuration
-  copy:
+  ansible.builtin.copy:
     src: files/{{ item }}
     dest: $HOME/{{ item }}
   with_items:
@@ -13,12 +13,12 @@
   - .bash_user
 
 - name: emacs configuration
-  git:
+  ansible.builtin.git:
     repo: git@github.com:janihur/emacs-d.git
     dest: $HOME/.emacs.d
 
 - name: /etc/hosts configuration
-  become: yes
+  become: true
   ansible.builtin.blockinfile:
     path: /etc/hosts
     block: |
@@ -28,23 +28,23 @@
     - { name: filevault.home, ip: 172.10.0.12 }
 
 - name: git configuration
-  copy:
+  ansible.builtin.copy:
     src: files/.gitconfig
     dest: $HOME/.gitconfig
 
 - name: gpg configuration directory
-  file:
+  ansible.builtin.file:
     state: directory
     path: $HOME/.gnupg
     
 - name: gpg configuration
-  copy:
+  ansible.builtin.copy:
     src: files/gpg-agent.conf
     dest: $HOME/.gnupg/gpg-agent.conf
 
 - name: backup scripts
-  become: yes
-  copy:
+  become: true
+  ansible.builtin.copy:
     src: files/{{ item }}
     dest: /usr/local/bin/{{ item }}
     mode: a=rx
@@ -53,16 +53,16 @@
     - backup-usb.sh
 
 - name: ssh configuration
-  copy:
+  ansible.builtin.copy:
     src: files/ssh-config
     dest: $HOME/.ssh/config
 
 - name: vi configuration
-  copy:
+  ansible.builtin.copy:
     src: files/.vimrc
     dest: $HOME/.vimrc
 
 - name: bc configuration
-  copy:
+  ansible.builtin.copy:
     src: files/.bc
     dest: $HOME/.bc

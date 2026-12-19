@@ -1,7 +1,7 @@
 ---
 - name: common tooling
-  become: yes
-  apt:
+  become: true
+  ansible.builtin.apt:
     name:
     - ack-grep
     - bat
@@ -22,18 +22,18 @@
     state: present
 
 - name: vim is a synonym for vi
-  become: yes
-  file:
+  become: true
+  ansible.builtin.file:
     state: link
     src: /usr/bin/vi
     dest: /usr/local/bin/vim
 
 - name: remove useless packages (apt) from the cache
-  become: yes
-  apt:
-    autoclean: yes
+  become: true
+  ansible.builtin.apt:
+    autoclean: true
 
 - name: remove dependencies (apt) that are no longer required
-  become: yes
-  apt:
-    autoremove: yes
+  become: true
+  ansible.builtin.apt:
+    autoremove: true

@@ -11,16 +11,16 @@
   register: agy_meta
 
 - name: "google antigravity cli {{ agy_version }} : download"
-  when: agy_meta.stat.exists == False
+  when: not agy_meta.stat.exists
   ansible.builtin.get_url:
     checksum: "{{ agy_checksum }}"
     url: "{{ agy_download_url }}"
     dest: /tmp/{{ agy_tarball }}
 
 - name: "google antigravity cli {{ agy_version }} : unpack tarball"
-  when: agy_meta.stat.exists == False
+  when: not agy_meta.stat.exists
   ansible.builtin.unarchive:
-    remote_src: yes
+    remote_src: true
     src: /tmp/{{ agy_tarball }}
     dest: "{{ agy_home }}"
 

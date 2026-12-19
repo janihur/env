@@ -3,13 +3,13 @@
 # https://github.com/nvm-sh/nvm
 
 - name: "nvm {{ nvm_version }} : clone the repository"
-  git:
+  ansible.builtin.git:
     repo: https://github.com/nvm-sh/nvm
     dest: $HOME/.nvm
     version: "{{ nvm_version }}"
 
 - name: "nvm {{ nvm_version }} : activation script"
-  copy:
+  ansible.builtin.copy:
     src: files/activate-nvm.sh
     dest: $HOME/.nvm/activate.sh
     mode: a=r

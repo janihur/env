@@ -4,8 +4,8 @@
 
 # version 3.7.1
 - name: "vice : install"
-  become: yes
-  apt:
+  become: true
+  ansible.builtin.apt:
     name:
     - vice
     state: present
@@ -21,8 +21,8 @@
 # http://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/index.html
 
 - name: "vice : c64 roms"
-  become: yes
-  copy:
+  become: true
+  ansible.builtin.copy:
     src: files/vice/{{ item }}
     dest: /usr/share/vice/{{ item }}
   with_items:
