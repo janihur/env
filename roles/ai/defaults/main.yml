@@ -1,0 +1,8 @@
+---
+# the installation details comes from manifest file:
+# https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json
+agy_version: 1.6.1
+agy_tarball: cli_linux_x64.tar.gz
+agy_download_url: https://storage.googleapis.com/antigravity-public/antigravity-cli/{{ agy_version }}-5833254750781440/linux-x64/{{ agy_tarball }}
+agy_checksum: sha512:30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0
+agy_home: ${HOME}/bin

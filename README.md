@@ -46,6 +46,7 @@ ansible-playbook -vv default.yml --connection=local --ask-become-pass
 
 |Role    |Description|
 |--------|-----------|
+|`ai`    |Artificial intelligence tools.|
 |`apps`  |Desktop applications.|
 |`bbcbasic`|BBC Basic.|
 |`common`|Common command-line tooling.|
