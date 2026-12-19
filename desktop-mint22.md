@@ -13,6 +13,15 @@ For some reason the search didn't find the mouse before `bluetoothctl` command.
 
 For some reason invertíng the mouse buttons (i.e. left-handed use) made the buttons "inaccurate" and very confusing.
 
+## Backup
+
+1. to USB stick: `backup-usb.sh`
+  1. `.password-store`
+  1. `~/Documents`
+1. to two local + remote disks: `backup.sh`
+  1. `~/Pictures/family-album`
+  1. `~/src` - local repositories only
+
 ## Buffalo MiniStation Thunderbolt
 
 * https://www.buffalotech.com/products/ministation-thunderbolt
@@ -68,6 +77,18 @@ $ findmnt /dev/sdb2
 TARGET                SOURCE    FSTYPE  OPTIONS
 /media/jani/BuffaloMS /dev/sdb2 hfsplus rw,relatime,umask=22,uid=1000,gid=1000,nls=utf8
 ```
+
+## Linux Console
+
+Switching between desktop environment (GUI) and Linux console (TTY):
+
+|Key                   |Environment|
+|----------------------|-----------|
+|`ctrl + alt + fn + f3`|console 1|
+|`ctrl + alt + fn + f4`|console 2|
+|`ctrl + alt + fn + f5`|console 3|
+|`ctrl + alt + fn + f6`|console 4|
+|`ctrl + alt + fn + f7`|desktop|
 
 ## Password Store
 
